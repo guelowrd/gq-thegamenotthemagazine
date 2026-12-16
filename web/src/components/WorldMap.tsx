@@ -1,8 +1,9 @@
 // The map: the pixel world (1000 × 500, Natural Earth geometry quantised) or a stage's region as
 // the picture, the projection in lib/map.ts, a 30° graticule on the world and the marks. No map
 // library. A stage shows the centred box its stretched coordinates fill (lib/stages.ts).
-// On a phone a finger held on the map aims: a loupe shows what is under it, twice as big,
-// with a crosshair, and the shot lands where the finger lifts. A quick tap shoots on the spot.
+// On a phone a finger held on the map aims: a round scope shows what is under it, half again as
+// big, four ticks at its rim and nothing over the middle, and the shot lands where the finger
+// lifts. A quick tap shoots on the spot. (A 2x square with a cross lost players, Gaylord 2026-11-10.)
 
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { frameOf, latLonToPixel, MAP_H, MAP_W, pixelToLatLon, type LatLon } from "@/lib/map";
@@ -14,8 +15,9 @@ const MERIDIANS = Array.from({ length: 11 }, (_, i) => latLonToPixel({ lat: 0, l
 const PARALLELS = Array.from({ length: 5 }, (_, i) => latLonToPixel({ lat: 60 - 30 * i, lon: 0 }).y);
 
 const HOLD_MS = 200;
-const LOUPE = 120; // px, square
-const ZOOM = 2;
+const LOUPE = 180; // px, round
+const ZOOM = 1.5;
+const TICK = 0.18; // of the window, from the rim inward
 
 export function WorldMap({
   onPick,
@@ -123,13 +125,15 @@ export function WorldMap({
           aria-hidden
           style={{
             left: Math.min(Math.max(aim.cx - LOUPE / 2, 4), window.innerWidth - LOUPE - 4),
-            top: aim.cy > LOUPE + 40 ? aim.cy - LOUPE - 24 : aim.cy + 24,
+            top: Math.max(4, aim.cy - LOUPE - 24), // above the finger, sliding over it near the top rather than jumping below
           }}
         >
           <svg viewBox={`${aim.x - w / 2} ${aim.y - w / 2} ${w} ${w}`}>
             {picture}
-            <line x1={aim.x - w / 2} y1={aim.y} x2={aim.x + w / 2} y2={aim.y} vectorEffect="non-scaling-stroke" />
-            <line x1={aim.x} y1={aim.y - w / 2} x2={aim.x} y2={aim.y + w / 2} vectorEffect="non-scaling-stroke" />
+            <line x1={aim.x - w / 2} y1={aim.y} x2={aim.x - w / 2 + w * TICK} y2={aim.y} vectorEffect="non-scaling-stroke" />
+            <line x1={aim.x + w / 2} y1={aim.y} x2={aim.x + w / 2 - w * TICK} y2={aim.y} vectorEffect="non-scaling-stroke" />
+            <line x1={aim.x} y1={aim.y - w / 2} x2={aim.x} y2={aim.y - w / 2 + w * TICK} vectorEffect="non-scaling-stroke" />
+            <line x1={aim.x} y1={aim.y + w / 2} x2={aim.x} y2={aim.y + w / 2 - w * TICK} vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
       )}
