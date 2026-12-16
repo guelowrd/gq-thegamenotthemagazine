@@ -46,10 +46,8 @@ export function multisigAuthArgs(boundBlock: number, salt: Word4, feeFaucet: Acc
 
 /** A request builder carrying the auth args Bread's multisig needs, bound to `boundBlock`. */
 function breadBuilder(boundBlock: number, feeFaucet: AccountId): TransactionRequestBuilder {
-  const { elements, commitment } = multisigAuthArgs(boundBlock, randomSeed(), feeFaucet);
-  const advice = new AdviceMap();
-  advice.insert(commitment, feltArray(elements));
-  return new TransactionRequestBuilder().withAuthArg(commitment).extendAdviceMap(advice).withBlockNumbers([boundBlock]);
+  const { elements } = multisigAuthArgs(boundBlock, randomSeed(), feeFaucet);
+  return new TransactionRequestBuilder().withAuthArgs(feltArray(elements)).withBlockNumbers([boundBlock]);
 }
 
 type Assets = Awaited<ReturnType<NonNullable<Wallet["requestAssets"]>>>;

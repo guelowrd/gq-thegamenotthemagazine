@@ -6,7 +6,7 @@
 // they own the client lock and the configured prover. Never call them inside `runExclusive`.
 
 import { AccountId, NoteFile, NoteScript, TransactionRequest } from "@miden-sdk/miden-sdk";
-import { useConsume, useCreateWallet, useTransaction, type AuthScheme } from "@miden-sdk/react";
+import { useConsume, useCreateWallet, useTransaction } from "@miden-sdk/react";
 import type { Asset, Transaction } from "@miden-sdk/miden-wallet-adapter-base";
 import { useCallback, useState } from "react";
 import { MAINNET, MIDEN_FAUCET_URL } from "@/config";
@@ -77,7 +77,7 @@ export function useLocalWallet(client: Client | null, runExclusive: <T>(fn: () =
         setStatus("Creating wallet…");
         // 2 = AuthScheme.AuthRpoFalcon512; passing the enum object has resolved to undefined in
         // this build, and an undefined scheme makes newWallet hang instead of failing
-        const account = await createWallet({ storageMode: "private", authScheme: 2 as AuthScheme });
+        const account = await createWallet({ storageMode: "private", authScheme: 2 });
         hex = account.id().toString();
         localStorage.setItem(KEY, hex);
       }

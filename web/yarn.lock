@@ -542,66 +542,72 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
-"@miden-sdk/miden-sdk@0.17.1":
-  version "0.17.1"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-sdk/-/miden-sdk-0.17.1.tgz#c6eb4545db975228f0cd6ac2d34799c901ff3f37"
-  integrity sha512-icYnJZq83nqq11yNGDSAdc0c2Ij5oM6mN63z7WiAKtrkKTbW0Zbd8uDw1FqEn5n93aquZDCP2KSPioLKv4ZOSQ==
+"@miden-sdk/miden-sdk@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-sdk/-/miden-sdk-0.19.2.tgz#7dbf408719145fe1d02069213b9e717296938f36"
+  integrity sha512-puVBKo1whSC47aFG/GIUFMPgUe7InqWubxFhEdKNfwnqp4fZf4yVtTYATEt1oYlJZRKaSn0EAZWXrAPHS74dPA==
   dependencies:
     dexie "^4.0.1"
     glob "^11.0.0"
   optionalDependencies:
-    "@miden-sdk/node-darwin-arm64" "0.17.1"
-    "@miden-sdk/node-darwin-x64" "0.17.1"
-    "@miden-sdk/node-linux-x64-gnu" "0.17.1"
+    "@miden-sdk/node-darwin-arm64" "0.19.2"
+    "@miden-sdk/node-darwin-x64" "0.19.2"
+    "@miden-sdk/node-linux-x64-gnu" "0.19.2"
+    "@miden-sdk/node-linux-x64-musl" "0.19.2"
 
-"@miden-sdk/miden-wallet-adapter-base@0.17.0":
-  version "0.17.0"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-wallet-adapter-base/-/miden-wallet-adapter-base-0.17.0.tgz#82d4d8deceb92abe821e430f24ad46b48242709f"
-  integrity sha512-M1200zP81oQ1HQJ7OQEOLAIJxeukXJzKiV7WWjgrbzrSulhpmLheF/sThFYoveB+IBXEbveXWcPvoHNhJdonOA==
+"@miden-sdk/miden-wallet-adapter-base@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-wallet-adapter-base/-/miden-wallet-adapter-base-0.19.2.tgz#decadaba60b832b7b5b2fb800b4ed96007a4359c"
+  integrity sha512-zFn+/+5b5fN71IIdovEnrOZFTCxSwZ4n9eREaj3V4lGbp3016xpaiLKWffHHIUtQwdYuwEcviYxsBkUL6oQYMQ==
   dependencies:
     eventemitter3 "^5.0.1"
 
-"@miden-sdk/miden-wallet-adapter-miden@0.17.0":
-  version "0.17.0"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-wallet-adapter-miden/-/miden-wallet-adapter-miden-0.17.0.tgz#a4b52ca8ce485c37251d4f0bab9e6090074acdce"
-  integrity sha512-sPcCngv2+2S6wchU6zkhziRekQS32+Ndg6hFKeYX+msO4qbX2VsCFv+DPqpxp+vbZESR1vTQezvWNjpQ6NHufA==
+"@miden-sdk/miden-wallet-adapter-miden@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-wallet-adapter-miden/-/miden-wallet-adapter-miden-0.19.2.tgz#d7fc8ccb424c2c26e813d3250d6b176d675986e8"
+  integrity sha512-d6P2J7aT+O6gqw+yN9hTnKy159ZS688Qw05DcQ1qPjSqzEVss4Fjdis2UD8tKLRFEzsxpEyPAUlQ5ToMIKgkeQ==
   dependencies:
-    "@miden-sdk/miden-wallet-adapter-base" "0.17.0"
+    "@miden-sdk/miden-wallet-adapter-base" "0.19.2"
 
-"@miden-sdk/miden-wallet-adapter-react@0.17.0":
-  version "0.17.0"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-wallet-adapter-react/-/miden-wallet-adapter-react-0.17.0.tgz#3ada3b3d785588536687b44142f2a9d20c5f3c9a"
-  integrity sha512-S5B0+8fEJiVSrtGwUA/t3XiP5pEv5nKj5WzZo7q3tsN80rfItaJjgIjG7QrC8CSZxQ7CxFLTZz1X+AFnF2MxdQ==
+"@miden-sdk/miden-wallet-adapter-react@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/miden-wallet-adapter-react/-/miden-wallet-adapter-react-0.19.2.tgz#27026b5df46c69a38ad1446aecab88cd826fcb15"
+  integrity sha512-40IFhimee/OaupBA/WAksE1rWY4fP8/+nXxOWxp19G2cpaVvxjRBvSwI7I0w0UX1imY6XZy5DLJUq6P87NkjCQ==
   dependencies:
-    "@miden-sdk/miden-wallet-adapter-base" "0.17.0"
-    "@miden-sdk/miden-wallet-adapter-miden" "0.17.0"
+    "@miden-sdk/miden-wallet-adapter-base" "0.19.2"
+    "@miden-sdk/miden-wallet-adapter-miden" "0.19.2"
 
-"@miden-sdk/node-darwin-arm64@0.17.1":
-  version "0.17.1"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/node-darwin-arm64/-/node-darwin-arm64-0.17.1.tgz#92828e4588c8ca65962b06a1b422cc5cd0137461"
-  integrity sha512-LAG2/EXyPX2Q2w1Giarj5g6hYozFcMKKOnvr1Ili0CglTSy7/fijKpW8NiO73gD9GhjbmETl9qPSnajIgDHp9Q==
+"@miden-sdk/node-darwin-arm64@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/node-darwin-arm64/-/node-darwin-arm64-0.19.2.tgz#1b69ddeb425e2bf4859af23006dbfda0057fe288"
+  integrity sha512-rSF8wxcY14aSXvrSxn6RJRQ1AIJiwT/gETuOxudHB+fekKdrT3Q3E06UY5r3riAvL2xqs23MRtiEdmsirxLjqA==
 
-"@miden-sdk/node-darwin-x64@0.17.1":
-  version "0.17.1"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/node-darwin-x64/-/node-darwin-x64-0.17.1.tgz#fd5a3d03c9f145118e36b6510ed11940aec91f92"
-  integrity sha512-PLKDyzrZ7crS9WNg1zFYc9Z+D/a5nzJOjktdBavas3Nw9AcU8bou1Rg5mhrR/b5EQg7FTAvh0NfRWcNKAGDp5w==
+"@miden-sdk/node-darwin-x64@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/node-darwin-x64/-/node-darwin-x64-0.19.2.tgz#07d4ce24929d9cb41958b20029cfa9f968aace66"
+  integrity sha512-YVT1E15w8bAzZtxSmkOOcvqRHPbCKVBZKRNkT8Ca//T1ZZAoyllGcqfnYGYzgu0LCpUG/EJwE04MsvtuLoxtVQ==
 
-"@miden-sdk/node-linux-x64-gnu@0.17.1":
-  version "0.17.1"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/node-linux-x64-gnu/-/node-linux-x64-gnu-0.17.1.tgz#b10971b31d4aee2bf43d7b318478541f6b622418"
-  integrity sha512-gxJUmGyLKFJIi434hbYrpOEGGS8npdZd2baU4vbTS86cHOcH5am2WLf/UB+5odyOxfg0icaHQrrYpmEfk+gDtw==
+"@miden-sdk/node-linux-x64-gnu@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/node-linux-x64-gnu/-/node-linux-x64-gnu-0.19.2.tgz#f3346c36ff54ffa0a101fc645645e8bc549b8ff7"
+  integrity sha512-4w/+TTLN6pSPTTfCz+OYglTUw6y40COMcuHhFcGpK4P6fTktuPYIAvuB8bBG9pC3bLbOwTEvKDf8RDFgTZ/ulA==
 
-"@miden-sdk/react@0.17.0":
-  version "0.17.0"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/react/-/react-0.17.0.tgz#e4ae936449a6bd0bf9dd9e31224bff97da947814"
-  integrity sha512-XbvB+WAD4Dk/xC5+p6B7x53lYnMNyTOn2QnREd6k46zrEEcNfn9vBzo7CVhwRD3zB7dW6Ionm905o+Vc/5468w==
+"@miden-sdk/node-linux-x64-musl@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/node-linux-x64-musl/-/node-linux-x64-musl-0.19.2.tgz#2ab8f472f84d0e35fa5bf09258d4bf6de31d657f"
+  integrity sha512-+jjlbqhmYix39jp5oHFfP1L/RXkfkg7YOLu2Z+wKswOlH8V/CryJsEr51w2rzKRJPcanTUtHvStyhZsRptF1tA==
+
+"@miden-sdk/react@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/react/-/react-0.19.2.tgz#d15a13ef4e1336b3941ecc19c3facd47ce040325"
+  integrity sha512-WfruwZo2bsQs54RHDB9IZdZ2cix5HAV3n7ZUfcCqs3PZZWzuQV1/r+EXcgF+bZHjhE+DyE2WxSLPn0QUyCbJVw==
   dependencies:
     zustand "^5.0.0"
 
-"@miden-sdk/vite-plugin@0.17.0":
-  version "0.17.0"
-  resolved "https://registry.yarnpkg.com/@miden-sdk/vite-plugin/-/vite-plugin-0.17.0.tgz#13225d20937e832110fefd4dbe3e74431810b731"
-  integrity sha512-5m5CNdQPLwclfab+d8diiUOdym7y3Pvgw+itwhTp3TO8Qca+A3GD5YNB99eN30/WcAlrfCoDnuIaE1UcGBdJ7Q==
+"@miden-sdk/vite-plugin@0.19.2":
+  version "0.19.2"
+  resolved "https://registry.yarnpkg.com/@miden-sdk/vite-plugin/-/vite-plugin-0.19.2.tgz#6ef343347c8b8488334d9077cfc240787c9347b9"
+  integrity sha512-0r4N+rwhKFI8N6aOnQIKK35GlxgcfxbM2OI2dgvBnbQ7Z3vhuw7a7vB4BpLg8m5cdBM8lHmF2HzG7FVkV9yYCA==
 
 "@napi-rs/wasm-runtime@^1.1.4":
   version "1.1.4"
