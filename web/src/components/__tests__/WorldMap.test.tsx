@@ -55,6 +55,20 @@ describe("aiming with a finger", () => {
     expect(document.querySelector(".loupe")).toBeNull();
   });
 
+  it("the loupe has a small hollow ring at its middle, where the shot lands", () => {
+    vi.useFakeTimers();
+    const svg = mapOf(vi.fn());
+    fireEvent.pointerDown(svg, { pointerType: "touch", clientX: 500, clientY: 250 });
+    act(() => vi.advanceTimersByTime(200));
+    const view = document.querySelector(".loupe svg")!;
+    const [x, y, w, h] = view.getAttribute("viewBox")!.split(" ").map(Number);
+    const ring = view.querySelector(":scope > circle.ring")!;
+    expect(Number(ring.getAttribute("cx"))).toBeCloseTo(x + w / 2);
+    expect(Number(ring.getAttribute("cy"))).toBeCloseTo(y + h / 2);
+    expect((Number(ring.getAttribute("r")) / w) * 180).toBeCloseTo(7); // 7 px on screen: a ring to aim through
+    expect(ring.getAttribute("fill")).toBe("none"); // hollow: the city under it stays visible
+  });
+
   it("a quick tap shoots on the spot", () => {
     vi.useFakeTimers();
     const onPick = vi.fn();

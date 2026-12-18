@@ -236,6 +236,7 @@ main { max-width: 1440px; margin: 0 auto; padding: 28px 4% 56px; }
 .loupe image { image-rendering: pixelated; }
 .loupe .grid { stroke: #4b63ff; stroke-width: 0.6; }
 .loupe line:not(.grid) { stroke: var(--pink); stroke-width: 3; }
+.loupe .ring { stroke: var(--pink); stroke-width: 2; }
 
 /* play */
 .play h1 { margin-bottom: 8px; }

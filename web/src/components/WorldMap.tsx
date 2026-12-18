@@ -2,8 +2,9 @@
 // the picture, the projection in lib/map.ts, a 30° graticule on the world and the marks. No map
 // library. A stage shows the centred box its stretched coordinates fill (lib/stages.ts).
 // On a phone a finger held on the map aims: a round scope shows what is under it, half again as
-// big, four ticks at its rim and nothing over the middle, and the shot lands where the finger
-// lifts. A quick tap shoots on the spot. (A 2x square with a cross lost players, Gaylord 2026-11-10.)
+// big, four ticks at its rim and a small hollow ring at the middle, and the shot lands where the
+// finger lifts. A quick tap shoots on the spot. (A 2x square with a cross lost players, Gaylord
+// 2026-11-10; an empty middle was hard to aim with, 2026-12-17.)
 
 import { useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { frameOf, latLonToPixel, MAP_H, MAP_W, pixelToLatLon, type LatLon } from "@/lib/map";
@@ -18,6 +19,7 @@ const HOLD_MS = 200;
 const LOUPE = 180; // px, round
 const ZOOM = 1.5;
 const TICK = 0.18; // of the window, from the rim inward
+const RING = 7; // px, the hollow ring at the middle: something to aim through, the city under it stays in sight
 
 export function WorldMap({
   onPick,
@@ -134,6 +136,7 @@ export function WorldMap({
             <line x1={aim.x + w / 2} y1={aim.y} x2={aim.x + w / 2 - w * TICK} y2={aim.y} vectorEffect="non-scaling-stroke" />
             <line x1={aim.x} y1={aim.y - w / 2} x2={aim.x} y2={aim.y - w / 2 + w * TICK} vectorEffect="non-scaling-stroke" />
             <line x1={aim.x} y1={aim.y + w / 2} x2={aim.x} y2={aim.y + w / 2 - w * TICK} vectorEffect="non-scaling-stroke" />
+            <circle className="ring" cx={aim.x} cy={aim.y} r={(w * RING) / LOUPE} fill="none" vectorEffect="non-scaling-stroke" />
           </svg>
         </div>
       )}
